@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky Memory 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to top,#a1d8ff,#d6f0ff,#f4fbff);
+}
+
+/* ☁️ เมฆ */
+.cloud{
+    position:absolute;
+    background:white;
+    border-radius:100px;
+    opacity:0.8;
+    filter:blur(2px);
+    animation:floatCloud linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:inherit;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:80px;
+    height:80px;
+    top:-40px;
+    left:30px;
+}
+
+.cloud::after{
+    width:100px;
+    height:100px;
+    top:-50px;
+    right:30px;
+}
+
+.cloud.small{
+    width:180px;
+    height:80px;
+    top:15%;
+    animation-duration:90s;
+}
+
+.cloud.large{
+    width:300px;
+    height:120px;
+    top:60%;
+    animation-duration:70s;
+}
+
+@keyframes floatCloud{
+    from{transform:translateX(-40vw);}
+    to{transform:translateX(120vw);}
+}
+
+/* 📝 ข้อความหัวเว็บ */
+.headerText{
+    position:relative;
+    z-index:2;
+    font-size:28px;
+    margin-bottom:30px;
+    color:#333;
+    font-weight:bold;
+    text-shadow:0 4px 10px rgba(255,255,255,0.6);
+}
+
+/* 📦 กล่อง */
+.container{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:repeat(2, 180px);
+    gap:25px;
+}
+
+/* 💎 กล่องโปร่งใส */
+.card{
+    width:180px;
+    height:220px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.3);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:0.3s;
+    text-decoration:none;
+    color:black;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+/* รูป */
+.card img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+}
+
+/* ข้อความ */
+.card p{
+    text-align:center;
+    margin:5px 0;
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* ปุ่มเปลี่ยนรูป */
+.changeBtn{
+    margin:5px auto 10px auto;
+    padding:5px 10px;
+    border:none;
+    border-radius:10px;
+    font-size:12px;
+    cursor:pointer;
+    background:#ff8ac6;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ☁️ เมฆ -->
+<div class="cloud small"></div>
+<div class="cloud large"></div>
+
+<!-- 📝 ข้อความ -->
+<div class="headerText">
+    my Love💕
+</div>
+
+<!-- 📦 กล่องลิงก์ -->
+<div class="container">
+
+    <a href="page3.html" class="card">
+        <img src="images/3.jpg">
+        <p>มากอดดดดดด 1 🌸</p>
+        <button class="changeBtn" onclick="changeImage(event,this)">กดได้</button>
+    </a>
+    <a href="page4.html" class="card">
+        <img src="images/2.jpg">
+        <p>เหนื่อยไหม🐭 2 🌈</p>
+        <button class="changeBtn" onclick="changeImage(event,this)">กดตรงรูปน่ะครับ</button>
+    </a>
+
+    <a href="page5.html" class="card">
+        <img src="images/4.jpg">
+        <p>รักกกกกกกกก 3 💖</p>
+        <button class="changeBtn" onclick="changeImage(event,this)">กดๆๆ</button>
+    </a>
+
+    <a href="page6.html" class="card">
+        <img src="images/5.jpg">
+        <p>คิดถึงงงงงงงง 4 ✨</p>
+        <button class="changeBtn" onclick="changeImage(event,this)">กดสิหนู</button>
+    </a>
+
+</div>
+
+<script>
+function changeImage(event,btn){
+    event.preventDefault();
+    event.stopPropagation();
+    const card = btn.closest(".card");
+    const img = card.querySelector("img");
+    img.src = "https://picsum.photos/300?random=" + Math.floor(Math.random()*1000);
+}
+</script>
+
+</body>
+</html>

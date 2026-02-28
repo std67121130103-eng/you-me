@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Sweet Sky - Page 4 💙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+body{
+    margin:0;
+    font-family:'Itim',cursive;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(to bottom,#aee1ff,#e8f8ff);
+}
+
+/* เมฆ */
+.cloud{
+    position:absolute;
+    background:white;
+    width:200px;
+    height:70px;
+    border-radius:50px;
+    opacity:0.8;
+    animation: floatCloud 60s linear infinite;
+    box-shadow:
+        60px 10px 0 10px white,
+        120px 5px 0 15px white;
+}
+
+.cloud:nth-child(1){ top:15%; left:-300px; animation-duration:70s;}
+.cloud:nth-child(2){ top:40%; left:-400px; animation-duration:90s;}
+.cloud:nth-child(3){ top:65%; left:-350px; animation-duration:80s;}
+
+@keyframes floatCloud{
+    from{ transform:translateX(0);}
+    to{ transform:translateX(160vw);}
+}
+
+/* กล่องโปร่งใส */
+.box{
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    animation: fadeIn 2s ease;
+}
+
+h1{
+    color:#ff69b4;
+    font-size:40px;
+    margin-bottom:10px;
+    animation: floatText 3s ease-in-out infinite;
+}
+
+p{
+    color:#444;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff9ad5;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff6ec7;
+}
+
+@keyframes floatText{
+    0%,100%{ transform:translateY(0);}
+    50%{ transform:translateY(-10px);}
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:scale(0.8);}
+    to{ opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<div class="cloud"></div>
+<div class="cloud"></div>
+<div class="cloud"></div>
+
+<div class="box">
+    <h1>my Love 💖</h1>
+    <p>ไม่ว่าจะผ่านไปกี่วัน ท้องฟ้าก็ยังสวยเหมือนเดิม<br>
+    เหมือนกับความรู้สึกของเค้าที่มีให้เธอ ☁️✨</p>
+
+    <button onclick="goNext()">หน้าสุดท้ายยยย 🌸</button>
+</div>
+
+<script>
+function goNext(){
+    window.location.href="page7.html";
+}
+</script>
+
+</body>
+</html>

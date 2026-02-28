@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Universe 💍</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:sans-serif;
+    background: radial-gradient(circle at bottom,#050014,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+}
+
+/* ดาวพื้นหลัง */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* ดาวหลัก */
+.bigStar{
+    font-size:80px;
+    cursor:pointer;
+    transition:0.5s;
+}
+
+.bigStar:hover{
+    transform:scale(1.2);
+}
+
+/* ระเบิด */
+@keyframes boom{
+    0%{transform:scale(1);opacity:1;}
+    50%{transform:scale(2);opacity:1;}
+    100%{transform:scale(0);opacity:0;}
+}
+
+.explode{
+    animation: boom 1s forwards;
+}
+
+/* แหวน */
+.ring{
+    position:absolute;
+    font-size:100px;
+    opacity:0;
+    transform:scale(0);
+}
+
+@keyframes ringPop{
+    0%{transform:scale(0);opacity:0;}
+    100%{transform:scale(1);opacity:1;}
+}
+
+.showRing{
+    animation:ringPop 1.5s forwards;
+}
+
+/* ข้อความ */
+.message{
+    position:absolute;
+    bottom:15%;
+    font-size:30px;
+    text-align:center;
+    opacity:0;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.showText{
+    animation:fadeIn 2s forwards;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bigStar" onclick="explodeStar()">⭐</div>
+<div class="ring" id="ring">💍</div>
+<div class="message" id="msg">
+ตอนไหนหนูจะรับพี่ไปเป็นหวานใจจ 💖<br>
+อยากมีคนอยู่หน้าไปโอจังงง 🌌
+</div>
+
+<script>
+// สร้างดาวพื้นหลัง
+for(let i=0;i<150;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.top=Math.random()*100+"vh";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(Math.random()*3+1)+"s";
+    document.body.appendChild(s);
+}
+
+function explodeStar(){
+    let star=document.querySelector(".bigStar");
+    star.classList.add("explode");
+
+    setTimeout(()=>{
+        document.getElementById("ring").classList.add("showRing");
+    },1000);
+
+    setTimeout(()=>{
+        document.getElementById("msg").classList.add("showText");
+    },2200);
+
+    // 🔁 ถ้าไม่มี login.html ให้เปลี่ยนเป็น index.html
+    setTimeout(()=>{
+        window.location.href="login.html";
+        // หรือใช้: window.location.href="index.html";
+    },6000);
+}
+</script>
+
+</body>
+</html>

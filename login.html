@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login 💕</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Itim',cursive;
+}
+
+/* 🌤 พื้นหลังท้องฟ้า */
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+
+    background: linear-gradient(
+        180deg,
+        #bde3ff 0%,
+        #d6f0ff 40%,
+        #eef9ff 75%,
+        #ffffff 100%
+    );
+}
+
+/* แสงฟุ้ง */
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.6), transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.5), transparent 60%);
+    animation: skyMove 60s linear infinite;
+    z-index:0;
+}
+
+@keyframes skyMove{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+/* ☁️ เมฆ 3D */
+.cloud{
+    position:absolute;
+    background:#ffffff;
+    border-radius:100px;
+    filter: blur(2px);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.08),
+        inset -20px -10px 30px rgba(200,220,255,0.6),
+        inset 15px 10px 25px rgba(255,255,255,0.9);
+    animation: cloudFloat linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:inherit;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:80px;
+    height:80px;
+    top:-40px;
+    left:30px;
+}
+
+.cloud::after{
+    width:100px;
+    height:100px;
+    top:-50px;
+    right:40px;
+}
+
+.cloud.small{
+    width:160px;
+    height:70px;
+    top:20%;
+    animation-duration:90s;
+    opacity:0.7;
+}
+
+.cloud.medium{
+    width:240px;
+    height:100px;
+    top:45%;
+    animation-duration:70s;
+    opacity:0.85;
+}
+
+.cloud.large{
+    width:320px;
+    height:130px;
+    top:70%;
+    animation-duration:55s;
+}
+
+@keyframes cloudFloat{
+    from{ transform: translateX(-40vw); }
+    to{ transform: translateX(120vw); }
+}
+
+/* 💎 กล่อง Login โปร่งใส + เปลี่ยนรูปได้ */
+.loginBox{
+    width:90%;
+    max-width:400px;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    z-index:2;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(25px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+
+    background-image: url("images/4.jpg");
+    background-size: cover;
+    background-position: center;
+
+    transition: 0.5s;
+    cursor:pointer;
+}
+
+.loginBox h2{
+    color:white;
+    margin-bottom:30px;
+    font-size:32px;
+    text-shadow:0 3px 10px rgba(0,0,0,0.3);
+}
+
+.loginBox input{
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+    font-size:16px;
+}
+
+.loginBtn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:20px;
+    font-size:18px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+
+    background:linear-gradient(145deg,#ff9ecf,#ff6fb5);
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.35),
+        inset 0 4px 10px rgba(255,255,255,0.6),
+        inset 0 -6px 12px rgba(0,0,0,0.25);
+
+    transition:0.2s;
+}
+
+.loginBtn:hover{
+    transform:translateY(-5px);
+}
+
+.loginBtn:active{
+    transform:translateY(5px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="cloud small"></div>
+<div class="cloud medium"></div>
+<div class="cloud large"></div>
+
+<div class="loginBox">
+    <h2>เข้าสู่ระบบ 💖</h2>
+    <input type="text" placeholder="ชื่อของเธอ">
+    <input type="password" placeholder="รหัสลับของหัวใจ">
+    <button class="loginBtn" onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+    window.location.href = "page2.html";
+}
+
+let images = [
+    "images/2.jpg",
+    "images/3.jpg",
+    "images/4.jpg",
+    "images/5.jpg"
+];
+
+let current = 0;
+
+document.querySelector(".loginBox").addEventListener("click", function(e){
+    if(e.target.classList.contains("loginBtn")) return;
+
+    current++;
+    if(current >= images.length){
+        current = 0;
+    }
+
+    this.style.backgroundImage = "url('" + images[current] + "')";
+});
+</script>
+
+</body>
+</html>

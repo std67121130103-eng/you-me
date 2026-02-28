@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Itim',cursive;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    background:linear-gradient(-45deg,#ffd6ec,#ffeef8,#e0c3fc,#f9f586);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+/* พื้นหลังขยับ */
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ดาว */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* ฟอง */
+.bubble{
+    position:absolute;
+    bottom:-50px;
+    width:20px;
+    height:20px;
+    background:rgba(255,255,255,0.3);
+    border-radius:50%;
+    animation:floatUp 10s linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+/* ปุ่ม 3D กระจก */
+.welcome{
+    position:relative;
+    margin-bottom:80px;
+    font-size:8vw;
+    font-weight:bold;
+    color:white;
+    padding:30px 70px;
+    border-radius:30px;
+    cursor:pointer;
+    overflow:hidden;
+
+    background: 
+linear-gradient(145deg, rgba(255,158,207,0.5), rgba(255,111,181,0.5)),
+url('images/4.jpg');
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+border: none;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.35),
+        inset 0 4px 10px rgba(255,255,255,0.6),
+        inset 0 -6px 12px rgba(0,0,0,0.25);
+
+    transition:0.2s ease;
+}
+
+/* ลอยขึ้น */
+.welcome:hover{
+    transform:translateY(-8px) scale(1.05);
+}
+
+/* กดลึกลง */
+.welcome:active{
+    transform:translateY(6px);
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.4),
+        inset 0 6px 14px rgba(0,0,0,0.35);
+}
+
+/* แสงวิ่งผ่าน */
+.welcome::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+    transform:skewX(-20deg);
+}
+
+/* animation แสง */
+.welcome:hover::before{
+    animation:shine 1s forwards;
+}
+
+@keyframes shine{
+    0%{ left:-100%; }
+    100%{ left:150%; }
+}
+
+
+/* กล่องวิดีโอ */
+.videoBox{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:85%;
+    max-width:500px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:15px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+.videoBox video{
+    width:100%;
+    border-radius:15px;
+}
+
+/* ป้ายร้านมุม */
+.cornerTag{
+    position:absolute;
+    top:20px;
+    right:-50px;
+    background:#ff6fb5;
+    color:white;
+    padding:10px 60px;
+    font-size:18px;
+    transform:rotate(45deg);
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    z-index:10;
+}
+
+@media(max-width:600px){
+    .welcome{
+        font-size:10vw;
+        padding:20px 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ป้ายมุม -->
+<div class="cornerTag">Sweet Love 💕</div>
+
+<!-- กล่องวิดีโอ -->
+<div class="videoBox">
+    <video id="mainVideo" autoplay muted loop playsinline>
+        <source src="1.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- ปุ่ม -->
+<div class="welcome" onclick="window.location.href='login.html'">
+ยินดีต้อนรับ
+</div>
+
+<script>
+
+/* สุ่มดาว */
+for(let i=0;i<80;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(star);
+}
+
+/* สุ่มฟอง */
+for(let i=0;i<15;i++){
+    let bubble=document.createElement("div");
+    bubble.className="bubble";
+    bubble.style.left=Math.random()*100+"vw";
+    bubble.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(bubble);
+}
+
+/* เปลี่ยนวิดีโอเมื่อกด */
+let videos = ["video1.mp4","video2.mp4","video3.mp4"];
+let vIndex = 0;
+
+function changeVideo(){
+    vIndex = (vIndex + 1) % videos.length;
+    document.querySelector("#mainVideo source").src = videos[vIndex];
+    document.getElementById("mainVideo").load();
+}
+
+</script>
+
+</body>
+</html>

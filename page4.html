@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Moment 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to top,#a1d8ff,#d6f0ff,#f4fbff);
+}
+
+/* ☁️ เมฆ */
+.cloud{
+    position:absolute;
+    background:white;
+    border-radius:100px;
+    opacity:0.8;
+    filter:blur(2px);
+    animation:floatCloud linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:inherit;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:80px;
+    height:80px;
+    top:-40px;
+    left:30px;
+}
+
+.cloud::after{
+    width:100px;
+    height:100px;
+    top:-50px;
+    right:30px;
+}
+
+.cloud.small{
+    width:180px;
+    height:80px;
+    top:15%;
+    animation-duration:90s;
+}
+
+.cloud.large{
+    width:300px;
+    height:120px;
+    top:65%;
+    animation-duration:70s;
+}
+
+@keyframes floatCloud{
+    from{transform:translateX(-40vw);}
+    to{transform:translateX(120vw);}
+}
+
+/* 💎 กล่องโปร่งใส */
+.contentBox{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:420px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(18px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    text-align:center;
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.contentBox h2{
+    margin-bottom:15px;
+}
+
+.contentBox p{
+    font-size:16px;
+    margin-bottom:25px;
+}
+
+/* 💖 หัวใจลอย */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(0.8); opacity:1;}
+    100%{transform:translateY(-200px) scale(1.5); opacity:0;}
+}
+
+/* ปุ่ม */
+.btn{
+    padding:10px 25px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    background:#ff8ac6;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="cloud small"></div>
+<div class="cloud large"></div>
+
+<div class="contentBox">
+    <h2>my Love💕 🎁💕</h2>
+    <p>
+        ไม่ว่าจะผ่านไปกี่วัน  
+        พี่ก็คิดถึงแต่หนู
+        ยังชัดเจนและอบอุ่นเสมอ ☁️✨
+    </p>
+    <button class="btn" onclick="createHearts()">กดแล้วจะรู้ 💖</button>
+    <br><br>
+    <button class="btn" onclick="goBack()">ย้อนกลับ</button>
+</div>
+
+<script>
+function goBack(){
+    window.history.back();
+}
+
+function createHearts(){
+    for(let i=0;i<10;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*window.innerWidth+"px";
+        heart.style.top=window.innerHeight-50+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
